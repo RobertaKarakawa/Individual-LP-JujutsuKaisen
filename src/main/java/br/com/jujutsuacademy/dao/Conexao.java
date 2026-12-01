@@ -9,7 +9,7 @@ public class Conexao {
         String url = System.getenv().getOrDefault(
                 "DB_URL", "jdbc:mysql://localhost:3306/jujutsu_academy?useSSL=false&serverTimezone=UTC");
         String usuario = System.getenv().getOrDefault("DB_USER", "root");
-        String senha = System.getenv().getOrDefault("DB_PASSWORD", "Cenoura123!");
+        String senha = System.getenv().getOrDefault("DB_PASSWORD", "");
         return DriverManager.getConnection(url, usuario, senha);
     }
 }
