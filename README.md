@@ -24,9 +24,9 @@ O **Jujutsu Academy** é uma aplicação inspirada no Jogo do Abate de *Jujutsu 
 
 O jogador cria um participante, recebe uma técnica sorteada, informa as características do feiticeiro e escolhe um adversário. Ao final, o sistema compara os poderes e informa se o personagem sobreviveu ou foi derrotado.
 
-## 3. Preparação do banco de dados 🗄️
+## 2. Preparação do banco de dados 🗄️
 
-### 3.1. Criar o banco e as tabelas
+### 2.1. Criar o banco e as tabelas
 
 1. Abra o MySQL Workbench e conecte-se ao servidor local.
 2. Abra o arquivo `database/jujutsu_academy.sql`.
@@ -43,13 +43,13 @@ O script cria três tabelas:
 
 A tabela `feiticeiro` possui uma chave estrangeira para `tecnica_amaldicoada` e outra para `jogador`. O campo `adversario` diferencia os personagens disponíveis para enfrentar daqueles criados pelos jogadores.
 
-### 3.2. Dados iniciais
+### 2.2. Dados iniciais
 
 O script cadastra as 13 técnicas correspondentes às constantes do enum. Também insere personagens que serão utilizados como adversários, como Megumi Fushiguro, Satoru Gojo, Maki Zenin e Choso.
 
 Os `INSERT` dos adversários verificam se o personagem já existe antes de inserir, evitando duplicações quando o script é executado novamente.
 
-## 4. Configuração da conexão com o MySQL 🔌
+## 3. Configuração da conexão com o MySQL 🔌
 
 A classe responsável por abrir a conexão é `dao/Conexao.java`. Ela lê três variáveis de ambiente:
 
@@ -59,9 +59,9 @@ A classe responsável por abrir a conexão é `dao/Conexao.java`. Ela lê três 
 | `DB_USER` | `root` |
 | `DB_PASSWORD` | senha definida no MySQL |
 
-## 5. Organização das classes Java ☕
+## 4. Organização das classes Java ☕
 
-### 5.1. Pacote `model` e pacote `exceptions`
+### 4.1. Pacote `model` e pacote `exceptions`
 
 #### Exceptions (pacote `br.com.jujutsuacademy.exceptions`)
 
@@ -292,7 +292,7 @@ Crie um enum com as constantes abaixo. Cada constante recebe nome, descrição e
 
 Os contadores são mantidos em memória durante a execução, não no banco.
 
-### 5.2. Pacote `dao`
+### 4.2. Pacote `dao`
 
 #### Classe `Conexao`
 
@@ -326,7 +326,7 @@ Sem atributos, getters ou setters; construtor padrão. Use `PreparedStatement` e
 
 - `private Feiticeiro criarFeiticeiro(Integer id, String nome, Integer idade, String grau, Double energia, TecnicaAmaldicoada tecnica)` — retorne `FeiticeiroEspecial` se grau for Especial, ignorando maiúsculas/minúsculas; caso contrário retorne `FeiticeiroComum`, passando os demais argumentos ao construtor.
 
-### 5.3. Pacote `ui`
+### 4.3. Pacote `ui`
 
 Contém as telas gráficas construídas com Swing.
 
@@ -354,7 +354,7 @@ Carrega os adversários da lista de JogoDoAbate, permite selecionar um deles e s
 
 A classe `Main` cria um único `JogoDoAbate`, carrega os jogadores do DAO, cadastra cada um na lista e compartilha essa instância com as telas. No cadastro, valide o jogador, salve pelo DAO e adicione o objeto retornado à lista.
 
-## 6. Fluxo de utilização do sistema 🎮
+## 5. Fluxo de utilização do sistema 🎮
 
 1. O jogador abre o sistema e lê a história do Jogo do Abate.
 2. Clica em **Iniciar jogo**.
@@ -366,13 +366,13 @@ A classe `Main` cria um único `JogoDoAbate`, carrega os jogadores do DAO, cadas
 8. O jogador escolhe um adversário cadastrado.
 9. O sistema compara os poderes e apresenta o resultado do confronto.
 
-## 7. Executar o projeto ▶️
+## 6. Executar o projeto ▶️
 
 1. Confirme que o banco foi criado e que as variáveis de ambiente estão configuradas.
 2. Abra `src/main/java/br/com/jujutsuacademy/Main.java`.
 3. Execute a classe `Main`.
 
-## 8. Observações finais ℹ️
+## 7. Observações finais ℹ️
 
 - A técnica é sorteada novamente quando uma nova partida é iniciada.
 - A regra de Restrição Celestial sempre prevalece: energia amaldiçoada igual a zero.
